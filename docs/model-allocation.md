@@ -11,7 +11,7 @@
 
 ## 分配原则
 
-- DeepSeek Pro：技术推理、渗透测试计划、漏洞验证、MCP redteam 操作。
+- DeepSeek Pro：技术推理、渗透测试计划、漏洞验证、漏洞检测 MCP 操作。
 - DeepSeek Flash：低成本资产整理、公开信息收集、CVE 线索初筛、campaign 巡检。
 - GPT-5.5：边界审查、脱敏报告、管理层摘要，不接触扫描执行和 payload。
 - GPT-5.4：审计记录、风险分类、流程一致性检查，不接触扫描执行和 payload。
@@ -20,7 +20,7 @@
 
 GPT agent 只处理合规、审计、脱敏摘要和报告结构，不参与以下任务：
 
-- 不调用 redteam MCP。
+- 不调用漏洞检测 MCP。
 - 不执行 bash。
 - 不生成、改写或优化 payload。
 - 不给出绕过、利用、后渗透、持久化、横向移动、凭据访问步骤。
@@ -43,7 +43,7 @@ GPT agent 只处理合规、审计、脱敏摘要和报告结构，不参与以�
 | `asset-collector` | `deepseek/deepseek-v4-flash` | 被动信息收集和归类，成本优先。 |
 | `attack-surface-analyst` | `deepseek/deepseek-v4-pro` | 需要技术推理和漏洞路径判断。 |
 | `cve-researcher` | `deepseek/deepseek-v4-flash` | 公开信息检索、版本线索和初筛。 |
-| `mcp-redteam-operator` | `deepseek/deepseek-v4-pro` | 唯一可操作 redteam MCP 的专门角色。 |
+| `mcp-cnvd-operator` | `deepseek/deepseek-v4-pro` | 唯一可操作漏洞检测 MCP 的专门角色。 |
 | `campaign-monitor` | `deepseek/deepseek-v4-flash` | 周期性巡检、状态整理、缺口发现。 |
 | `pentest-engineer` | `deepseek/deepseek-v4-pro` | 授权范围内的非破坏性测试执行。 |
 | `vuln-validator` | `deepseek/deepseek-v4-pro` | 复现、误报排除和影响判断。 |

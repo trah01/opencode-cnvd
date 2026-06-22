@@ -25,7 +25,7 @@
 - `asset-collector`：围绕指定应用页面收集产品、厂商、案例 URL、入口点和技术栈线索。
 - `attack-surface-analyst`：将资产、入口、技术栈转换成测试路径和漏洞假设。
 - `cve-researcher`：整理公开 CVE/CNVD、厂商公告、补丁和默认凭据线索。
-- `mcp-redteam-operator`：选择授权范围内的低风险 redteam MCP 工具并摘要化结果。
+- `mcp-cnvd-operator`：选择授权范围内的低风险漏洞检测 MCP 工具并摘要化结果。
 - `campaign-monitor`：巡检长期任务状态、缺口、重复工作和 pending 风险。
 - `pentest-engineer`：执行授权范围内的非破坏性测试。
 - `vuln-validator`：最小化复核、误报排除、影响判断和 CNVD 可提交性评估。

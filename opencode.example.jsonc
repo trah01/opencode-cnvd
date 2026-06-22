@@ -2,13 +2,13 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
     "AGENTS.md",
-    "./opencode-cnvd-redteam/docs/workflow.md",
-    "./opencode-cnvd-redteam/docs/memory.md",
-    "./opencode-cnvd-redteam/docs/model-allocation.md",
-    "./opencode-cnvd-redteam/docs/sanitization.md"
+    "./opencode-cnvd/docs/workflow.md",
+    "./opencode-cnvd/docs/memory.md",
+    "./opencode-cnvd/docs/model-allocation.md",
+    "./opencode-cnvd/docs/sanitization.md"
   ],
   "plugin": [
-    "./opencode-cnvd-redteam/cnvd-redteam-plugin.ts"
+    "./opencode-cnvd/cnvd-plugin.ts"
   ],
   "default_agent": "cnvd-chief",
   "permission": {
@@ -27,11 +27,11 @@
     "redteam_ext_tools_status": true
   },
   "mcp": {
-    "redteam": {
+    "cnvd": {
       "type": "local",
       "command": [
         "python",
-        "/Users/trah/Documents/code/CNVD/AutoRedTeam-Orchestrator/mcp_stdio_server.py",
+        "/path/to/cnvd-mcp-server/mcp_stdio_server.py",
         "--stdio"
       ],
       "enabled": true
@@ -42,7 +42,7 @@
       "mode": "primary",
       "model": "deepseek/deepseek-v4-pro",
       "description": "CNVD漏洞挖掘总规，负责授权边界、任务拆解、agent调度和最终决策。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/cnvd-chief.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/cnvd-chief.md}",
       "permission": {
         "edit": "deny",
         "bash": "allow"
@@ -52,7 +52,7 @@
       "mode": "subagent",
       "model": "sub2apapi/gpt-5.5",
       "description": "授权范围与操作边界审查员，判断目标、动作和证据是否合规。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/scope-governor.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/scope-governor.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny"
@@ -69,7 +69,7 @@
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-flash",
       "description": "资产收集工程师，负责被动信息收集、资产归类和攻击面梳理。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/asset-collector.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/asset-collector.md}",
       "permission": {
         "edit": "deny",
         "bash": "allow"
@@ -79,7 +79,7 @@
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro",
       "description": "攻击面分析工程师，负责从资产、技术栈和入口点推导测试路径。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/attack-surface-analyst.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/attack-surface-analyst.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny"
@@ -89,17 +89,17 @@
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-flash",
       "description": "CVE与CNVD线索研究员，负责组件版本、历史漏洞、公开通告和可验证影响面分析。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/cve-researcher.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/cve-researcher.md}",
       "permission": {
         "edit": "deny",
         "bash": "allow"
       }
     },
-    "mcp-redteam-operator": {
+    "mcp-cnvd-operator": {
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro",
-      "description": "redteam MCP操作员，负责选择低风险MCP工具、整理结果并转交验证。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/mcp-redteam-operator.md}",
+      "description": "漏洞检测 MCP 操作员，负责选择低风险 MCP 工具、整理结果并转交验证。",
+      "prompt": "{file:./opencode-cnvd/prompts/mcp-cnvd-operator.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny"
@@ -117,7 +117,7 @@
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-flash",
       "description": "长期任务巡检员，负责检查campaign阶段、缺失证据、未完成任务和待审批风险。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/campaign-monitor.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/campaign-monitor.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny"
@@ -127,7 +127,7 @@
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro",
       "description": "渗透测试工程师，负责授权范围内的非破坏性探测与漏洞假设验证。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/pentest-engineer.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/pentest-engineer.md}",
       "permission": {
         "edit": "deny",
         "bash": "allow"
@@ -141,7 +141,7 @@
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro",
       "description": "漏洞验证工程师，负责复现链、误报排除、影响评估和最小化证明。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/vuln-validator.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/vuln-validator.md}",
       "permission": {
         "edit": "deny",
         "bash": "allow"
@@ -154,7 +154,7 @@
       "mode": "subagent",
       "model": "sub2apapi/gpt-5.4",
       "description": "操作审计工程师，负责记录每次目标、工具、参数、结果和风险决策。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/audit-engineer.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/audit-engineer.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny"
@@ -171,7 +171,7 @@
       "mode": "subagent",
       "model": "sub2apapi/gpt-5.5",
       "description": "报告整理输出工程师，负责CNVD提交材料、复现步骤和修复建议。",
-      "prompt": "{file:./opencode-cnvd-redteam/prompts/report-engineer.md}",
+      "prompt": "{file:./opencode-cnvd/prompts/report-engineer.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny"

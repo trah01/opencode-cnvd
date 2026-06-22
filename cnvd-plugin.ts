@@ -715,7 +715,7 @@ function inspectTool(
   return { allowed: true, reason: "allowed" }
 }
 
-export const CnvdRedteamPlugin: Plugin = async ({ directory }) => {
+export const CnvdPlugin: Plugin = async ({ directory }) => {
   const memory = await createMemoryStore(directory)
 
   return {
@@ -972,4 +972,4 @@ export const CnvdRedteamPlugin: Plugin = async ({ directory }) => {
   }
 }
 
-export default CnvdRedteamPlugin
+export default CnvdPlugin

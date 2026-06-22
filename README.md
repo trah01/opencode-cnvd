@@ -1,16 +1,16 @@
-# OpenCode CNVD RedTeam 多 Agent 插件
+# OpenCode CNVD 多 Agent 插件
 
 这是一个独立的 OpenCode 工作流目录，用于授权场景下的 CNVD 漏洞挖掘。
 
 ## 项目定位
 
-这里的 `RedTeam` 指面向 CNVD 漏洞报送场景的授权安全测试工作流，不是某个固定业务系统、固定厂商或固定目标项目的名称。
+`opencode-cnvd` 是面向 CNVD 漏洞报送场景的授权安全测试工作流，不是某个固定业务系统、固定厂商或固定目标项目的名称。
 
 本仓库提供的是 OpenCode 插件、agent 提示词和流程规范，用来在已经获得授权的前提下，对指定系统或产品进行资产收集、攻击面分析、漏洞验证、审计记录和报告整理。实际测试对象由每次运行时登记的授权范围和 `campaign_id` 决定，例如某个 OA、门户、业务系统或产品版本。
 
 ## 包含内容
 
-- `cnvd-redteam-plugin.ts`：OpenCode 本地插件，提供授权范围登记、范围检查、报告证据模板和基础工具拦截。
+- `cnvd-plugin.ts`：OpenCode 本地插件，提供授权范围登记、范围检查、报告证据模板和基础工具拦截。
 - `opencode.example.jsonc`：OpenCode 多 agent 示例配置。
 - `prompts/`：总规、授权审查、资产收集、攻击面分析、CVE研究、MCP操作、长期巡检、渗透测试、漏洞验证、操作审计、报告输出等 agent 提示词。
 - `docs/workflow.md`：统一工作流和边界规范。
@@ -20,7 +20,7 @@
 
 ## 使用方式
 
-1. 将 `opencode.example.jsonc` 中的 MCP 路径改成你本机 redteam MCP server 的绝对路径。
+1. 将 `opencode.example.jsonc` 中的 MCP 路径改成你本机漏洞检测 MCP server 的绝对路径。
 2. 把配置内容合并到项目的 `opencode.json` 或 `opencode.jsonc`。
 3. 在 OpenCode 中先让 `cnvd-chief` 登记授权范围：
 
