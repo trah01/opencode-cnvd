@@ -123,10 +123,38 @@
         "bash": "deny"
       }
     },
-    "pentest-engineer": {
+    "pentest-engineer-1": {
       "mode": "subagent",
       "model": "deepseek/deepseek-v4-pro",
-      "description": "渗透测试工程师，负责授权范围内的非破坏性探测与漏洞假设验证。",
+      "description": "渗透测试工程师 1，负责授权范围内的非破坏性探测与漏洞假设验证，可配置独立模型。",
+      "prompt": "{file:./opencode-cnvd/prompts/pentest-engineer.md}",
+      "permission": {
+        "edit": "deny",
+        "bash": "allow"
+      },
+      "tools": {
+        "redteam_vuln_scan": true,
+        "redteam_ext_tools_status": true
+      }
+    },
+    "pentest-engineer-2": {
+      "mode": "subagent",
+      "model": "deepseek/deepseek-v4-flash",
+      "description": "渗透测试工程师 2，负责授权范围内的非破坏性探测与漏洞假设验证，可配置独立模型。",
+      "prompt": "{file:./opencode-cnvd/prompts/pentest-engineer.md}",
+      "permission": {
+        "edit": "deny",
+        "bash": "allow"
+      },
+      "tools": {
+        "redteam_vuln_scan": true,
+        "redteam_ext_tools_status": true
+      }
+    },
+    "pentest-engineer-3": {
+      "mode": "subagent",
+      "model": "deepseek/deepseek-v4-pro",
+      "description": "渗透测试工程师 3，负责授权范围内的非破坏性探测与漏洞假设验证，可配置独立模型。",
       "prompt": "{file:./opencode-cnvd/prompts/pentest-engineer.md}",
       "permission": {
         "edit": "deny",

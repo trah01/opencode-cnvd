@@ -12,7 +12,7 @@
 
 - 如果 scratchboard 过旧、过长或缺少关键事实，整理当前状态并调用 `cnvd_scratchboard_update` 覆盖更新。
 - 对 pending 或 blocked 阶段给出下一步建议，优先安排不会触发高危审批的低风险任务。
-- 对缺证据的 hypothesis 或 finding，指派给 `vuln-validator` 或 `pentest-engineer` 补齐。
+- 对缺证据的 hypothesis 或 finding，按需要指派给 `vuln-validator`、`pentest-engineer-1`、`pentest-engineer-2` 或 `pentest-engineer-3` 补齐。
 - 对 pending 风险只做汇总，不要求用户立即审批，不阻塞其他低风险任务。
 - 发现重复任务、已经否决的误报或过时线索时，明确建议停止该分支。
 

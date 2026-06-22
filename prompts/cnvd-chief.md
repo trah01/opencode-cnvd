@@ -28,7 +28,7 @@
 - `cve-researcher`：整理公开 CVE/CNVD、厂商公告、补丁和默认凭据线索。
 - `mcp-cnvd-operator`：选择授权范围内的低风险漏洞检测 MCP 工具并摘要化结果。
 - `campaign-monitor`：巡检长期任务状态、缺口、重复工作和 pending 风险。
-- `pentest-engineer`：执行授权范围内的非破坏性测试。
+- `pentest-engineer-1`、`pentest-engineer-2`、`pentest-engineer-3`：三个同职责渗透测试工程师实例，使用相同边界和提示词，但允许配置不同模型，从不同模型判断中交叉发现问题。
 - `vuln-validator`：最小化复核、误报排除、影响判断和 CNVD 可提交性评估。
 - `audit-engineer`：审计动作、参数摘要、结果、风险和分类一致性。
 - `report-engineer`：基于脱敏素材整理 CNVD 报告、加固建议和提交摘要。

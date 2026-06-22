@@ -45,7 +45,9 @@ GPT agent 只处理合规、审计、脱敏摘要和报告结构，不参与以�
 | `cve-researcher` | `deepseek/deepseek-v4-flash` | 公开信息检索、版本线索和初筛。 |
 | `mcp-cnvd-operator` | `deepseek/deepseek-v4-pro` | 唯一可操作漏洞检测 MCP 的专门角色。 |
 | `campaign-monitor` | `deepseek/deepseek-v4-flash` | 周期性巡检、状态整理、缺口发现。 |
-| `pentest-engineer` | `deepseek/deepseek-v4-pro` | 授权范围内的非破坏性测试执行。 |
+| `pentest-engineer-1` | `deepseek/deepseek-v4-pro` | 渗透测试工程师实例 1，可按需要替换为不同模型。 |
+| `pentest-engineer-2` | `deepseek/deepseek-v4-flash` | 渗透测试工程师实例 2，可按需要替换为不同模型。 |
+| `pentest-engineer-3` | `deepseek/deepseek-v4-pro` | 渗透测试工程师实例 3，可按需要替换为不同模型。 |
 | `vuln-validator` | `deepseek/deepseek-v4-pro` | 复现、误报排除和影响判断。 |
 | `audit-engineer` | `sub2apapi/gpt-5.4` | 只做审计结构化和风险分类。 |
 | `report-engineer` | `sub2apapi/gpt-5.5` | 只处理脱敏后的报告素材和修复建议。 |
