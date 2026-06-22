@@ -32,11 +32,12 @@
 7. `cve-researcher` 结合组件版本和公开通告整理 CVE/CNVD 线索，**包括产品已知默认凭据**。
 8. `mcp-cnvd-operator` 在需要时选择低风险漏洞检测 MCP 工具。
 9. `campaign-monitor` 定期巡检阶段状态、缺失证据、重复任务和 pending 风险。
-10. `pentest-engineer-1`、`pentest-engineer-2`、`pentest-engineer-3` 使用相同职责提示词、独立模型配置，在授权范围内围绕指定应用页面执行非破坏性探测和漏洞假设验证。
-11. `vuln-validator` 最小化复现，排除误报，评估影响。
-12. `audit-engineer` 审计每一步输入、输出、工具、参数和风险决策。
-13. `report-engineer` 输出 CNVD 风格报告和修复建议。
-14. `cnvd-chief` 汇总待审批风险队列，不因单个高危动作阻塞全局流程。
+10. `pentest-engineer-1`、`pentest-engineer-2`、`pentest-engineer-3` 使用相同职责提示词、独立模型配置，在授权范围内围绕指定应用页面独立提出漏洞线索和初步假设。
+11. `cnvd-chief` 汇总三个 pentest engineer 的发现，按目标、接口、参数、漏洞类型和证据摘要去重。同一条疑似漏洞无论由 1 个还是 3 个工程师发现，都必须进入后续验证；但同一条疑似漏洞只能分配给 1 个工程师或 `vuln-validator` 做最小化验证，避免 3 个工程师同时重复测试。
+12. `vuln-validator` 最小化复现，排除误报，评估影响。
+13. `audit-engineer` 审计每一步输入、输出、工具、参数和风险决策。
+14. `report-engineer` 输出 CNVD 风格报告和修复建议。
+15. `cnvd-chief` 汇总待审批风险队列，不因单个高危动作阻塞全局流程。
 
 ## 产出标准
 
