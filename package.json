@@ -1,0 +1,10 @@
+{
+  "name": "opencode-cnvd-redteam",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode multi-agent workflow for authorized CNVD-oriented vulnerability discovery.",
+  "devDependencies": {
+    "@opencode-ai/plugin": "latest"
+  }
+}
